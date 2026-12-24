@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testler</title>
+</head>
+<body style="font-family:sans-serif; font-size:20px; padding:20px">
+  <h1>Testler</h1>
+  <ul id="liste"></ul>
+  <script>
+    fetch("https://api.github.com/repos/fatih2048/Tests/contents/")
+      .then(r => r.json())
+      .then(dosyalar => {
+        for (const d of dosyalar) {
+          if (!d.name.endsWith(".html") || d.name === "index.html") continue;
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = encodeURIComponent(d.name);
+          a.textContent = d.name.replace(".html", "");
+          li.appendChild(a);
+          document.getElementById("liste").appendChild(li);
+        }
+      });
+  </script>
+</body>
+</html>
